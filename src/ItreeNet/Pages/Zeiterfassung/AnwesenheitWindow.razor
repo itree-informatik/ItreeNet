@@ -64,7 +64,7 @@
                         <div class="d-flex align-items-center mb-2" style="gap: 12px;">
                             <MudText Style="min-width:80px;">Datum von</MudText>
                             <div style="flex:1;">
-                                <MudDatePicker Date="@DatumVonAsDateTime" DateChanged="@OnDatumVonChanged" Editable="true" />
+                                <EditableDatePicker Date="@DatumVonAsDateTime" DateChanged="@OnDatumVonChanged" />
                                 <ValidationMessage For="(() => _model.Datum)" />
                             </div>
                         </div>
@@ -72,7 +72,7 @@
                         <div class="d-flex align-items-center mb-2" style="gap: 12px;">
                             <MudText Style="min-width:80px;">Datum bis</MudText>
                             <div style="flex:1;">
-                                <MudDatePicker Date="@DatumBisAsDateTime" DateChanged="@OnDatumBisChanged" Editable="true" MinDate="@DatumVonAsDateTime" />
+                                <EditableDatePicker Date="@DatumBisAsDateTime" DateChanged="@OnDatumBisChanged" MinDate="@DatumVonAsDateTime" />
                                 <ValidationMessage For="(() => _model.DatumBis)" />
                             </div>
                         </div>

@@ -16,12 +16,9 @@ else
     <div class="d-flex justify-content-between" style="margin-bottom: 15px;">
         <div class="d-flex" style="gap: 20px;">
             <div>
-                <MudDatePicker Date="@_datePickerValueAsDateTime"
-                               DateChanged="@OnMudDatePickerChanged"
-                               Editable="true"
-                               DateFormat="dd.MM.yy"
-                               ShowWeekNumbers="true"
-                               MaxDate="@_max.ToDateTime(new TimeOnly(0, 0, 0))" />
+                <EditableDatePicker Date="@_datePickerValueAsDateTime"
+                                    DateChanged="@OnMudDatePickerChanged"
+                                    ShowWeekNumbers="@true" />
             </div>
             <div style="width: 30vh;">
                 <MudIconButton OnClick="@(() => SelectDate("previousMonth"))" Icon="@Icons.Material.Filled.KeyboardDoubleArrowLeft" aria-label="Vorheriger Monat" Size="Size.Small" />
@@ -308,7 +305,6 @@ else
     private bool _showAnwesenheitWindow;
     private DateOnly _anwesenheitDatum;
     private DateOnly _datePickerValue = GetWeekToDisplay(DateOnly.FromDateTime(DateTime.Today));
-    private DateOnly _max = DateOnly.FromDateTime(DateTime.Today.AddMonths(1));
     private List<DateOnly> _storeDateTimes = new();
     private bool _showWeek = true;
 

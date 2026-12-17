@@ -1,0 +1,52 @@
+@*
+    Editierbarer MudDatePicker mit drei Korrekturen gegenüber dem Standard:
+    1. FlexibleDateConverter: akzeptiert 1.1.26, 01.01.2026, 010126, 1.1 usw. (MudBlazor verlangt sonst exakt das DateFormat).
+    2. Enter übernimmt den getippten Text: MudBlazor öffnet bei Enter nur den Kalender und übernimmt den Text
+       erst beim Verlassen des Feldes. Deshalb wird bei Enter der Kalender geschlossen und der Fokus entfernt,
+       damit der Browser den Text übergibt.
+    3. Nach der Übernahme wird der Text ins Anzeigeformat gebracht (1.1.26 → 01.01.2026). MudBlazor lässt sonst
+       den getippten Text stehen; deshalb wird der Picker per @key neu aufgebaut und formatiert das Datum selbst.
+       (Den Text über den Text-Parameter zu steuern, setzt zusammen mit DateFormat das Datum auf null.)
+    Alle weiteren Parameter (Label, DateFormat, MinDate, Margin, id, …) werden an den MudDatePicker durchgereicht.
+*@
+<span @onkeydown="OnKeyDownAsync" style="display: contents;">
+    <MudDatePicker @key="_version"
+                   @ref="_picker"
+                   Date="@Date"
+                   DateChanged="@OnDateChangedAsync"
+                   Editable="true"
+                   Converter="@Converter"
+                   @attributes="AdditionalAttributes" />
+</span>
+
+@code {
+    private MudDatePicker? _picker;
+    private int _version;
+
+    [Parameter] public DateTime? Date { get; set; }
+
+    [Parameter] public EventCallback<DateTime?> DateChanged { get; set; }
+
+    /// <summary>Anzeigeformat; Standard dd.MM.yyyy.</summary>
+    [Parameter] public FlexibleDateConverter Converter { get; set; } = FlexibleDateConverter.Standard;
+
+    [Parameter(CaptureUnmatchedValues = true)]
+    public Dictionary<string, object>? AdditionalAttributes { get; set; }
+
+    private async Task OnDateChangedAsync(DateTime? datum)
+    {
+        await DateChanged.InvokeAsync(datum);
+
+        // Picker neu aufbauen, damit der getippte Text durch das formatierte Datum ersetzt wird
+        _version++;
+    }
+
+    private async Task OnKeyDownAsync(KeyboardEventArgs e)
+    {
+        if (_picker != null && e.Key is "Enter" or "NumpadEnter")
+        {
+            await _picker.CloseAsync(false);
+            await _picker.BlurAsync();
+        }
+    }
+}

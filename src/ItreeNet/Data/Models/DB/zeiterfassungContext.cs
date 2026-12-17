@@ -17,8 +17,6 @@ public partial class ZeiterfassungContext : DbContext
 
     public virtual DbSet<TApplikation> TApplikation { get; set; }
 
-    public virtual DbSet<TArbeitszeit> TArbeitszeit { get; set; }
-
     public virtual DbSet<TArbeitszeitReduktion> TArbeitszeitReduktion { get; set; }
 
     public virtual DbSet<TBuchung> TBuchung { get; set; }
@@ -102,14 +100,6 @@ public partial class ZeiterfassungContext : DbContext
 
             entity.Property(e => e.Id).HasDefaultValueSql("gen_random_uuid()");
             entity.Property(e => e.Bezeichnung).HasMaxLength(255);
-        });
-
-        modelBuilder.Entity<TArbeitszeit>(entity =>
-        {
-            entity.HasKey(e => e.Id).HasName("PK_Arbeitszeit");
-
-            entity.Property(e => e.Id).HasDefaultValueSql("(newid())");
-            entity.Property(e => e.Tagesarbeitszeit).HasDefaultValue(8m);
         });
 
         modelBuilder.Entity<TArbeitszeitReduktion>(entity =>

@@ -39,7 +39,7 @@ else
         <div class="d-flex gap-3 align-items-end">
             <div style="width:150px;">
                 <label>Datum</label>
-                <MudDatePicker @bind-Date="@_abrechnungsDatum" Editable="true" Margin="Margin.Dense" />
+                <EditableDatePicker @bind-Date="@_abrechnungsDatum" Margin="@Margin.Dense" />
             </div>
             <div class="d-flex gap-2">
                 @if (_isLoadingArbeitsrapport)
@@ -223,11 +223,11 @@ else
             </div>
             <div style="width:150px;">
                 <label for="fromDate">Datum ab</label>
-                <MudDatePicker @bind-Date="@_fromDate" Editable="true" Margin="Margin.Dense" />
+                <EditableDatePicker @bind-Date="@_fromDate" Margin="@Margin.Dense" />
             </div>
             <div style="width:150px;">
                 <label for="toDate">Datum bis</label>
-                <MudDatePicker @bind-Date="@_toDate" Editable="true" Margin="Margin.Dense" />
+                <EditableDatePicker @bind-Date="@_toDate" Margin="@Margin.Dense" />
             </div>
         </div>
         <div class="d-flex justify-content-between mt-2">
@@ -344,11 +344,11 @@ else
             </div>
             <div style="width:200px;">
                 <label>Datum ab</label>
-                <MudDatePicker @bind-Date="@_anwFromDate" Editable="true" Margin="Margin.Dense" />
+                <EditableDatePicker @bind-Date="@_anwFromDate" Margin="@Margin.Dense" />
             </div>
             <div style="width:200px;">
                 <label>Datum bis</label>
-                <MudDatePicker @bind-Date="@_anwToDate" Editable="true" Margin="Margin.Dense" />
+                <EditableDatePicker @bind-Date="@_anwToDate" Margin="@Margin.Dense" />
             </div>
             <div class="d-flex align-self-end">
                 @if (_isLoadingAnwesenheit)

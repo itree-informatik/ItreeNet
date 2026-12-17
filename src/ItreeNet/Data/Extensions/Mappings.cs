@@ -57,27 +57,6 @@ namespace ItreeNet.Data.Extensions
             Notiz = m.Notiz
         };
 
-        // ---------- Arbeitszeit ----------
-
-        [return: NotNullIfNotNull(nameof(t))]
-        public static Arbeitszeit? ToModel(this TArbeitszeit? t) => t == null ? null : new Arbeitszeit
-        {
-            Id = t.Id,
-            Jahr = t.Jahr,
-            Monat = t.Monat,
-            Tagesarbeitszeit = t.Tagesarbeitszeit,
-            Zeit = t.Arbeitszeit
-        };
-
-        public static TArbeitszeit ToEntity(this Arbeitszeit m) => new()
-        {
-            Id = m.Id,
-            Jahr = m.Jahr,
-            Monat = m.Monat,
-            Tagesarbeitszeit = m.Tagesarbeitszeit,
-            Arbeitszeit = m.Zeit
-        };
-
         // ---------- ArbeitszeitReduktion ----------
 
         [return: NotNullIfNotNull(nameof(t))]
