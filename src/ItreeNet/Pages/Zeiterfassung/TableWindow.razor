@@ -23,19 +23,19 @@
                     @if (_singleBooking)
                     {
                         <FormField Label="Datum">
-                            <MudDatePicker Date="@BuchungDatumAsDateTime" DateChanged="@OnBuchungDatumChanged" Editable="true" />
+                            <EditableDatePicker Date="@BuchungDatumAsDateTime" DateChanged="@OnBuchungDatumChanged" />
                             <ValidationMessage For="(() => Buchung.Datum)" />
                         </FormField>
                     }
                     else
                     {
                         <FormField Label="Datum von">
-                            <MudDatePicker Date="@BuchungDatumAsDateTime" DateChanged="@OnBuchungDatumChanged" Editable="true" />
+                            <EditableDatePicker Date="@BuchungDatumAsDateTime" DateChanged="@OnBuchungDatumChanged" />
                             <ValidationMessage For="(() => Buchung.Datum)" />
                         </FormField>
 
                         <FormField Label="Datum bis">
-                            <MudDatePicker Date="@DatumBisAsDateTime" DateChanged="@OnDatumBisChanged" Editable="true" />
+                            <EditableDatePicker Date="@DatumBisAsDateTime" DateChanged="@OnDatumBisChanged" />
                             <ValidationMessage For="(() => Buchung.DatumBis)" />
                         </FormField>
                     }
