@@ -1,5 +1,6 @@
 ﻿using ItreeMud.Services;
 using ItreeNet.Data.Extensions;
+using ItreeNet.Data.Models;
 using MudBlazor.Services;
 using ItreeNet.Data.Models.DB;
 using ItreeNet.Interfaces;
@@ -41,6 +42,7 @@ if (bosses == null)
 
 Globals.BossList = bosses;
 Globals.FileStorePath = builder.Configuration.GetValue<string>("File:Store");
+Globals.SetTagesarbeitszeiten(builder.Configuration.GetSection("Tagesarbeitszeit").Get<List<TagesarbeitszeitEintrag>>());
 
 var connectionString = builder.Configuration.GetConnectionString("APP");
 
@@ -59,7 +61,6 @@ builder.Services.AddDbContextFactory<ZeiterfassungContext>(opt =>
 SerilogConfig.AddSerilogServices(builder.Services, builder.Configuration);
 
 builder.Services.AddScoped<IAnwesenheitService, AnwesenheitService>();
-builder.Services.AddScoped<IArbeitszeitService, ArbeitszeitService>();
 builder.Services.AddScoped<IArbeitszeitReduktionService, ArbeitszeitReduktionService>();
 builder.Services.AddScoped<IApplikationService, ApplikationService>();
 builder.Services.AddScoped<BodyChangedService>();

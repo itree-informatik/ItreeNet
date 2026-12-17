@@ -54,7 +54,8 @@ Es gibt **kein** generisches `BaseActionService`/`BaseActionController`-Muster w
 - `Middleware/UserInfoClaims.cs` (`IClaimsTransformation`) mappt die Azure-`uid` auf `TMitarbeiter.AzureId` und setzt den `IsIntern`-Claim; darauf basiert die Policy `internPolicy`.
 - Alle internen Seiten liegen unter der Route `/intern/...`. Dashboard und Zeiterfassung tragen bewusst nur `[Authorize]` — externe Mitarbeitende (Intern=false) erfassen dort ihre Zeiten. Stammdaten/Reports/Settings tragen zusätzlich `Policy = "internPolicy"`. Firmenweite Daten auf gemischt zugänglichen Seiten serverseitig via `UserService.CurrentUser.IsIntern` prüfen (Muster: `EnsureIntern()` im DashboardService).
 - Feingranulare Checks passieren **in den Services** über `UserService.CurrentUser` (`Benutzer` mit `IsAdmin`, `IsIntern`, `MitarbeiterId`). Admin = Azure-ID in `Globals.BossList` (aus Config-Sektion `Bosses`).
-- Statischer globaler Zustand in `Data/Extensions/Globals.cs` (`BossList`, `FileStorePath`).
+- Statischer globaler Zustand in `Data/Extensions/Globals.cs` (`BossList`, `FileStorePath`, `Tagesarbeitszeiten`).
+- **Tagesarbeitszeit** (Stunden pro Arbeitstag bei 100 %) kommt aus der Liste `Tagesarbeitszeit` in `appsettings.json` (`GueltigAb` = Monatserster, `Stunden`), abgefragt über `Globals.GetTagesarbeitszeit(datum)`. Die frühere Tabelle `t_arbeitszeit` wird nicht mehr verwendet.
 
 ### UI & Übersetzungen
 

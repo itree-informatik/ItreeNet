@@ -130,13 +130,8 @@ namespace ItreeNet.Services
                 var date1 = new DateOnly(ferienSaldoModel.Jahr, ferienSaldoModel.Monat,
                     DateTime.DaysInMonth(ferienSaldoModel.Jahr, ferienSaldoModel.Monat));
 
-                // Arbeitszeit und Arbeitspensum laden (für Stunden → Tage Umrechnung)
-                var arbeitszeitModel = await context.TArbeitszeit
-                    .AsNoTracking()
-                    .SingleOrDefaultAsync(a => a.Jahr == DateTime.Now.Year && a.Monat == DateTime.Now.Month)
-                    ?? throw new InvalidDataException($"Keine Arbeitszeit für {DateTime.Now.Month}/{DateTime.Now.Year} konfiguriert");
-
-                var arbeitszeit = arbeitszeitModel.Tagesarbeitszeit;
+                // Tagesarbeitszeit und Arbeitspensum laden (für Stunden → Tage Umrechnung)
+                var arbeitszeit = Globals.GetTagesarbeitszeit(DateOnly.FromDateTime(DateTime.Today));
 
                 var arbeitspensum = await context.TFerienArbeitspensum
                     .AsNoTracking()
@@ -258,13 +253,7 @@ namespace ItreeNet.Services
                                         .FirstOrDefaultAsync()
                                         ?? throw new InvalidDataException($"Kein Arbeitspensum für Mitarbeiter {mitarbeiterId} gefunden");
 
-                    var arbeitszeitModel = await context.TArbeitszeit
-                                                .AsNoTracking()
-                                                .SingleOrDefaultAsync(a => a.Jahr == DateTime.Today.Year &&
-                                                    a.Monat == DateTime.Today.Month)
-                                                ?? throw new InvalidDataException($"Keine Arbeitszeit für {DateTime.Today.Month}/{DateTime.Today.Year} konfiguriert");
-
-                    var arbeitszeit = arbeitszeitModel.Tagesarbeitszeit;
+                    var arbeitszeit = Globals.GetTagesarbeitszeit(DateOnly.FromDateTime(DateTime.Today));
 
                     var reduktionenDict = await context.TArbeitszeitReduktion
                         .AsNoTracking()

@@ -1,4 +1,5 @@
 ﻿using ItreeNet.Data.Enums;
+using ItreeNet.Data.Extensions;
 using ItreeNet.Data.Models.DB;
 using ItreeNet.Interfaces;
 using Microsoft.EntityFrameworkCore;
@@ -26,13 +27,7 @@ namespace ItreeNet.Services
                                             .FirstOrDefaultAsync()
                                         ?? throw new InvalidDataException("FerienArbeitspensum not found");
 
-            var arbeitszeit = await context.TArbeitszeit.AsNoTracking().SingleOrDefaultAsync(a => a.Jahr == date.Year && a.Monat == date.Month);
-            if (arbeitszeit == null)
-            {
-                throw new InvalidDataException("Arbeitszeit not found");
-            }
-
-            var weeklyWorkload = (5 * arbeitszeit.Tagesarbeitszeit) * (ferienArbeitspensum.Arbeitspensum / 100);
+            var weeklyWorkload = (5 * Globals.GetTagesarbeitszeit(date)) * (ferienArbeitspensum.Arbeitspensum / 100);
 
             // Feiertagsreduktionen der Woche abziehen (gleiche Regeln wie GetMonthlyWorkloadByEmployeeAsync)
             var datumBis = date.AddDays(6);
@@ -108,12 +103,7 @@ namespace ItreeNet.Services
                 throw new InvalidDataException($"FerienArbeitspensum (gültig ab {ferienArbeitspensum.GueltigAb:dd.MM.yyyy}) hat keinen Wochentag gesetzt");
             }
 
-            var arbeitsZeit = await context.TArbeitszeit
-                                                .AsNoTracking()
-                                                .SingleOrDefaultAsync(a => a.Jahr == date.Year && a.Monat == date.Month)
-                                            ?? throw new InvalidDataException($"Keine Arbeitszeit für {date.Month}/{date.Year} konfiguriert");
-
-            var stundenProTag = ((arbeitsZeit.Tagesarbeitszeit) * 5) * (ferienArbeitspensum.Arbeitspensum / 100) /
+            var stundenProTag = (Globals.GetTagesarbeitszeit(date) * 5) * (ferienArbeitspensum.Arbeitspensum / 100) /
                                 anzahlProWoche;
 
             return stundenProTag;
